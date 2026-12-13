@@ -1,0 +1,295 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Complete Spectrum of Restricted Sumset Sizes"
+  description: >-
+    The restricted h-fold sumset of a finite set of integers consists of the
+    sums of h distinct elements. For every 0 ≤ h ≤ k, the restricted h-fold
+    sumsets of k-element sets of integers have exactly the sizes from
+    h(k − h) + 1 to binomial(k, h). More precisely, for k = m + r, the sizes for
+    the sets that contain m prescribed consecutive integers are exactly the
+    integers from h(k − h) + 1 to U_h(m, r). Here U_h(m, r) sums
+    binomial(r, h − j) · (j(m − j) + 1) over 0 ≤ j ≤ min(h, m), counting choices
+    of points outside the block and distinct sums inside it. The existence
+    result transfers to every abelian group of unbounded exponent, including
+    every nontrivial linearly ordered abelian group. For Nathanson's Problem 5,
+    a verified decision procedure accepts every admissible triple of natural
+    numbers and rejects every inadmissible one.
+  authors: ["Secia Y. Ng"]
+  responsible_maintainers: ["Secia Y. Ng"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B75"]
+
+sources:
+  - title: "The Complete Spectrum of Restricted Sumset Sizes"
+    authors: ["Secia Y. Ng"]
+    location: "paper/main.pdf, Integer spectrum, Prescribed interval, Nathanson's Problem 5 and The decision question"
+    type: paper
+    relationship: formalizes
+    note: >-
+      The working draft gives a self-contained proof. Section 12 describes
+      the formalized results and the scope of the computational checks.
+    author_endorsement: participated
+  - title: "Sizes of restricted sumsets with at most four summands"
+    authors: ["Secia Y. Ng"]
+    location: "Earlier manuscript of 9 December 2026, local research archive, revision 9b5a548"
+    type: paper
+    relationship: background
+    note: >-
+      Introduces the common induction over prescribed intervals. Section 10
+      of the new manuscript derives the fourth-order case from shared tables.
+    author_endorsement: participated
+  - title: "The restricted triple sumset spectrum over the integers with a formalized proof"
+    authors: ["Secia Y. Ng"]
+    id: "https://doi.org/10.5281/zenodo.24640093"
+    location: "Preprint, version 1.1"
+    type: paper
+    relationship: background
+    note: >-
+      Determines the sizes for h = 3 without a prescribed block. The proof for
+      h = 3 in the present project is different.
+    author_endorsement: participated
+  - title: "Sizes of four-fold restricted sumsets of integers"
+    authors: ["Secia Y. Ng"]
+    id: "https://doi.org/10.5281/zenodo.24691289"
+    location: "Preprint, version 1.1"
+    type: paper
+    relationship: background
+    note: "Determines the sizes for h = 4 and every prescribed block."
+    author_endorsement: participated
+  - title: "Problems in additive number theory. VI: Sizes of sumsets of finite sets"
+    authors: ["Melvyn B. Nathanson"]
+    id: "arXiv:2411.02365v5"
+    location: "Problems 1 and 5 and Theorems 1, 2, 3 and 6, Acta Mathematica Hungarica 176 (2025), 498–521"
+    type: paper
+    relationship: background
+    note: >-
+      Poses the problem, proves the classical bounds and the case h = 2, and
+      transfers integer witnesses to abelian groups of unbounded exponent.
+    author_endorsement: not-contacted
+  - title: "Ordinary and restricted sumset sizes beyond a polynomial threshold"
+    authors: ["Knowledge Sense"]
+    id: "https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/article.pdf"
+    location: "Theorem 1.1, Lemma 2.3 and Section 4 of the preprint dated 12 October 2026"
+    type: paper
+    relationship: adapts
+    note: >-
+      For restricted sums without a prescribed block the paper proves the
+      integer spectrum for h ≥ 2 and k ≥ (2h)^80. We remove the threshold
+      and determine the spectrum for every prescribed block length. We make
+      no claim about extending their polynomial bound on witness diameter.
+      The proof adapts the multiplication of separated profiles, the interval
+      with one moving point and the use of linear relations. The Lean code
+      was developed independently of their formalization.
+    author_endorsement: not-contacted
+  - title: "Possible sizes of sumsets"
+    authors: ["Isaac Rajagopal"]
+    id: "arXiv:2510.23022v3"
+    location: "Sections 4 and 5.3, Discrete Analysis 2026:2, https://discreteanalysisjournal.com/article/165102-possible-sizes-of-sumsets"
+    type: paper
+    relationship: background
+    note: >-
+      Determines the sizes of ordinary sumsets for large sets, with a strategy
+      that the Knowledge Sense preprint follows, and asks for the restricted
+      analogue.
+    author_endorsement: not-contacted
+  - title: "A sharp lower bound for h-fold restricted sumsets of integers"
+    authors: ["Yujie Wang"]
+    id: "arXiv:2610.25073v1"
+    location: "Sharpness example for Theorem 1.8, https://arxiv.org/html/2610.25073v1#Thmthm8"
+    type: paper
+    relationship: background
+    note: >-
+      For h = 4 and k ≥ 9, the sets [0, k − 2] ∪ {L} in the example have all sizes
+      from 4k − 15 to 7k − 30. This precedes the case of a prescribed block of
+      length k − 1 in that range.
+    author_endorsement: not-contacted
+  - title: "Counting the number of elements in h^(r)A: a special case"
+    authors: ["Jagannath Bhanja", "Ram Krishna Pandey"]
+    id: "https://zbmath.org/1433.11116"
+    location: "Journal of Combinatorics and Number Theory 9 (2017), 215–227"
+    type: paper
+    relationship: background
+    note: "Studies the related family of an interval with one additional point."
+    author_endorsement: not-contacted
+  - title: "Theorems in the additive theory of numbers"
+    authors: ["R. C. Bose", "Sarvadaman Chowla"]
+    id: "https://doi.org/10.1007/BF02566968"
+    location: "Commentarii Mathematici Helvetici 37 (1962), 141–147"
+    type: paper
+    relationship: background
+    note: >-
+      The search for sets with prescribed coincidences used affine images and
+      subsets of Bose–Chowla sets. The proof checks only the integers found.
+    author_endorsement: n/a
+
+related_formalizations:
+  - id: "https://github.com/oluceps/restricted-triple-sumset-spectrum-over-z"
+    relationship: supersedes
+    note: >-
+      PALOMAR-2026-11-28-000090 proves the case h = 3 without a prescribed block.
+      We reuse its definition of restricted sumsets, its lower bound and its
+      extension of a set by one point, and add the prescribed block.
+  - id: "https://github.com/oluceps/fourfold-restricted-sumset-sizes"
+    relationship: supersedes
+    note: >-
+      PALOMAR-2026-12-04-000056 proves the case h = 4 with a prescribed block.
+      We retain the general separated-union and population-count lemmas and
+      replace the fourth-order construction.
+  - id: "https://github.com/KnowledgeSense/math/blob/b95a52a54597e8b01c1a28486f2a9b29a3a54c58/preprints/Ordinary-and-Restricted-Sumset-Sizes-Beyond-a-Polynomial-Threshold-October-12-2026/lean/SumsetRanges/RestrictedMain.lean#L42"
+    relationship: independent
+    note: >-
+      SumsetRanges.restricted_range_eq states that the sizes fill the interval
+      from h(k − h) + 1 to binomial(k, h) for h ≥ 2 and k ≥ (2h)^80. This range
+      is included in the present theorem. Its source was inspected but
+      not rebuilt, and no code was taken from it.
+
+status:
+  scope: >-
+    Two targets give exact integer spectra for 0 ≤ h ≤ k. The prescribed
+    block may be empty (m = 0), exhaust the set (r = 0) or lie in a longer
+    run. A third target proves existence throughout the integer interval
+    in abelian groups of unbounded exponent. Additional sizes may occur in
+    groups with torsion. For 3 ≤ h ≤ k and a target in the interval, a
+    fourth target characterizes existence in linearly ordered abelian
+    groups by nontriviality. The fifth verifies the decision procedure for
+    groups of unbounded exponent on all triples of natural numbers.
+    The ordered-group lower bound, longest-run consequence and bit complexity
+    analysis are proved on paper. Both sorry counts exclude the five
+    deliberate theorem placeholders in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RestrictedSums.block_spectrum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedSums.spectrum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedSums.problem_five"
+      file: "RestrictedSums/GroupTransfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedSums.ordered_problem_five_iff"
+      file: "RestrictedSums/GroupTransfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedSums.Decision.accepts_iff"
+      file: "RestrictedSums/Decision.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    The paper describes the set of sizes as an interval, whereas Lean states for
+    each natural number t that some set has t sums if and only if t lies between
+    the bounds. The formal result full_block_spectrum supplies one witness for
+    both h and k − h. The comparator statement projects to the count at h.
+
+proof_account: >-
+  The upper bound groups h-element subsets by the points they use outside the
+  prescribed block. For existence, an induction at fixed total size k = m + r
+  fills, for each block length m, the band of sizes above the cap for a block of
+  length m + 1 and up to the cap for length m. Complementation reduces to 2h ≤ k.
+  Near the middle order and for long blocks, the proof controls overlaps at
+  the ends of intervals of sums. Elsewhere one moving point leaves a bounded
+  deficit. The generating polynomials of separated sets multiply. Chains of
+  points create prescribed coincidences at several orders, and lower bounds
+  on the resulting weights keep the intervals of attainable deficits connected.
+  At order four, losses beginning in degree three add without cross terms.
+  The proof reuses the eleven-point and fourteen-point tables, with six
+  ten-point witnesses for the last boundary case. At orders seven through
+  sixteen the remaining 372 parameter pairs are covered by verified schedules.
+  To transfer a witness, choose a group element that the factorial of the
+  diameter of the points and their sums does not annihilate. Its integer
+  multiples distinguish both the points and their sums. In an ordered group
+  any nonzero element has infinite order. For the upper bound test, put
+  d = min(h, k − h). The inequality binomial(k, d) ≥ 2^d settles small
+  targets. Otherwise compare d! times the target with the falling factorial.
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT 6.2 Astra", "GPT 6.2 Sol"]
+      framework: "Pi Coding Agent"
+      tool_setup: >-
+        Assisted with the two earlier projects: problem selection, construction
+        and proof development, finite witness search, Lean formalization,
+        verification and literature review.
+    - method: agent
+      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Assisted with the two earlier projects, and merged them: developed the
+        common proof for every h, the new proof for h = 3 and the tables for
+        k ≤ 12, formalized them, and drafted and reviewed the merged paper.
+    - method: agent
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Assisted with the all-order proof, Lean development, numerical checks,
+        manuscript and replacement of the fourth-order certificates.
+    - method: other
+      tool_setup: >-
+        Computer search supplied explicit witnesses. Lean 4 and Mathlib check the
+        proof and evaluate its finite certificates. Separate Python scripts check
+        the recorded witnesses and finite coverage with exact arithmetic.
+  spend_usd: "not tracked"
+  notes: "Secia Y. Ng directed the work. Elapsed time and cost were not tracked."
+
+review:
+  status: self-assessed
+  notes: >-
+    Pi subagents and Claude Code subagents reviewed the two earlier projects.
+    Claude Code subagents reviewed the earlier low-order manuscript. The
+    all-order manuscript awaits independent review. The five target
+    statements and the definitions they use matched in the local sandboxed
+    comparator. Lean, NanoDa and the bundled con-ron accepted the solution
+    export. In a separate local replay, the con-ron binary pinned by Palomar
+    for Lean 4.36.0 also accepted the same export in verified mode. Python
+    scripts independently recomputed the numerical certificates.
+
+alignment:
+  namespace: "RestrictedSums"
+  statements:
+    - source: "paper/sections/introduction.typ, Prescribed interval (thm-block)"
+      lean: "RestrictedSums.block_spectrum"
+      module: "Challenge"
+      status: proved
+      note: >-
+        The block has m elements and starts at any integer a, and blockCap h r m
+        is the cap U_h(m, r).
+    - source: "paper/sections/introduction.typ, Integer spectrum (thm-spectrum)"
+      lean: "RestrictedSums.spectrum"
+      module: "Challenge"
+      status: proved
+      note: "Solution.lean applies RestrictedSums.full_spectrum."
+    - source: "paper/sections/consequences.typ, Nathanson's Problem 5, existence (cor-group)"
+      lean: "RestrictedSums.problem_five"
+      module: "Challenge"
+      status: proved
+      note: "Existence in groups of unbounded exponent holds for all 0 ≤ h ≤ k."
+    - source: "paper/sections/consequences.typ, ordered groups and the trivial group after cor-group"
+      lean: "RestrictedSums.ordered_problem_five_iff"
+      module: "Challenge"
+      status: proved
+      note: "Under the promise of Problem 5, a witness exists exactly when the ordered group is nontrivial."
+    - source: "paper/sections/consequences.typ, The decision question"
+      lean: "RestrictedSums.Decision.accepts_iff"
+      module: "Challenge"
+      status: proved
+      note: "The Boolean test on natural numbers verifies admissibility and existence. The time bound is outside its statement."
+
+acknowledgements: "Mathlib and the Lean toolchain. M. B. Nathanson posed the problem, and I. Rajagopal asked for the restricted analogue of his results on ordinary sumsets."
