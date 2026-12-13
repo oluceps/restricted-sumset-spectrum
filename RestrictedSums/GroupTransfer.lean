@@ -109,4 +109,24 @@ theorem ordered_problem_five_iff (group : Type*) [AddCommGroup group] [LinearOrd
   intro nontrivial
   exact ordered_problem_five group order size goal enough low high
 
+/-- Counting subsets bounds the number of their sums in any abelian group. -/
+theorem card_groupSums_le_choose (order : ℕ) (points : Finset group) :
+    (groupSums order points).card ≤ points.card.choose order :=
+  card_image_le.trans_eq (card_powersetCard order points)
+
+/-- In a nontrivial linearly ordered abelian group, the sizes of restricted sumsets are exactly
+the integer spectrum: for `h ≤ k`, every `k`-element set has between `h * (k - h) + 1` and `k.choose h`
+restricted `h`-fold sums, and every size in between occurs. -/
+theorem ordered_spectrum (group : Type*) [AddCommGroup group] [LinearOrder group]
+    [IsOrderedAddMonoid group] [Nontrivial group] (order size goal : ℕ) (enough : order ≤ size) :
+    (∃ points : Finset group, points.card = size ∧ (groupSums order points).card = goal) ↔
+      order * (size - order) + 1 ≤ goal ∧ goal ≤ size.choose order := by
+  constructor
+  · rintro ⟨points, rfl, rfl⟩
+    refine ⟨?_, card_groupSums_le_choose order points⟩
+    rw [groupSums_eq]
+    exact lower_bound_ordered order points enough
+  rintro ⟨low, high⟩
+  exact ordered_problem_five group order size goal enough low high
+
 end RestrictedSums

@@ -7,6 +7,7 @@ module
 
 public import RestrictedSums.Cap
 public import RestrictedSums.Padding
+public import RestrictedSums.OrderedBounds
 public import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
@@ -36,68 +37,11 @@ theorem card_sums_le_choose (h : ℕ) (A : Finset ℤ) : (sums h A).card ≤ A.c
 theorem card_sums_of_lt {h : ℕ} {A : Finset ℤ} (hA : A.card < h) : (sums h A).card = 0 := by
   rw [sums, powersetCard_eq_empty.mpr hA, image_empty, card_empty]
 
-/-- A new maximum `t` gives `h` new sums: replace each member of a maximizing subset by `t`. -/
-private theorem card_sums_insert_max (h : ℕ) (A : Finset ℤ) {t : ℤ} (hA : h ≤ A.card)
-    (ht : ∀ x ∈ A, x < t) : (sums h A).card + h ≤ (sums h (insert t A)).card := by
-  cases h with
-  | zero => simp [card_sums_zero]
-  | succ j =>
-    have hne : (sums (j + 1) A).Nonempty := (powersetCard_nonempty.mpr hA).image _
-    let s := (sums (j + 1) A).max' hne
-    obtain ⟨U, hU, hsum⟩ := mem_image.mp (max'_mem _ hne)
-    change (∑ a ∈ U, a) = s at hsum
-    obtain ⟨hUA, hcard⟩ := mem_powersetCard.mp hU
-    let T := U.image (fun x => t + s - x)
-    have htA : t ∉ A := fun h => (lt_irrefl t) (ht t h)
-    have hcardT : T.card = j + 1 := by
-      have hinj : Function.Injective (fun x : ℤ => t + s - x) := by
-        intro x y h
-        change t + s - x = t + s - y at h
-        omega
-      exact (card_image_of_injective U hinj).trans hcard
-    have habove {y : ℤ} (hy : y ∈ T) : s < y := by
-      obtain ⟨x, hx, rfl⟩ := mem_image.mp hy
-      have := ht x (hUA hx)
-      omega
-    have hdisjoint : Disjoint (sums (j + 1) A) T := disjoint_left.mpr fun y hy hyT =>
-      (not_lt_of_ge (le_max' _ _ hy)) (habove hyT)
-    have hsub : (sums (j + 1) A ∪ T) ⊆ sums (j + 1) (insert t A) := by
-      rw [sums_insert htA]
-      intro y hy
-      rcases mem_union.mp hy with h | h
-      · exact mem_union_left _ h
-      · apply mem_union_right
-        obtain ⟨x, hx, rfl⟩ := mem_image.mp h
-        refine mem_image.mpr ⟨∑ a ∈ U.erase x, a, ?_, ?_⟩
-        · have hc : (U.erase x).card = j := by rw [card_erase_of_mem hx, hcard, Nat.add_sub_cancel]
-          exact mem_image.mpr ⟨U.erase x, mem_powersetCard.mpr ⟨(erase_subset _ _).trans hUA, hc⟩, rfl⟩
-        · have h := sum_erase_add (s := U) (fun a => a) hx
-          change (∑ a ∈ U.erase x, a) + x = ∑ a ∈ U, a at h
-          rw [hsum] at h
-          change t + (∑ a ∈ U.erase x, a) = t + s - x
-          omega
-    simpa [card_union_of_disjoint hdisjoint, hcardT] using card_le_card hsub
-
-/-- A `k`-element set has at least `h * (k - h) + 1` restricted `h`-fold sums. The proof inserts
-the elements in increasing order. -/
+/-- A `k`-element set has at least `h * (k - h) + 1` restricted `h`-fold sums. This is the
+integer case of `lower_bound_ordered`. -/
 theorem lower_bound (h : ℕ) (A : Finset ℤ) (hA : h ≤ A.card) :
-    h * (A.card - h) + 1 ≤ (sums h A).card := by
-  induction A using Finset.induction_on_max with
-  | empty =>
-    obtain rfl : h = 0 := by simpa using hA
-    simp [card_sums_zero]
-  | insert t A ht ih =>
-    have htA : t ∉ A := fun h => (lt_irrefl t) (ht t h)
-    have hpos : 0 < (sums h (insert t A)).card :=
-      card_pos.mpr ((powersetCard_nonempty.mpr hA).image _)
-    rw [card_insert_of_notMem htA] at hA ⊢
-    by_cases hle : h ≤ A.card
-    · have hstep := card_sums_insert_max h A hle ht
-      have hprev := ih hle
-      rw [show A.card + 1 - h = A.card - h + 1 by omega, Nat.mul_succ]
-      omega
-    · rw [show A.card + 1 - h = 0 by omega]
-      omega
+    h * (A.card - h) + 1 ≤ (sums h A).card :=
+  lower_bound_ordered h A hA
 
 private theorem card_sums_le_compl (A : Finset ℤ) (h : ℕ) :
     (sums h A).card ≤ (sums (A.card - h) A).card := by

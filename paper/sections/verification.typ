@@ -10,9 +10,16 @@ the target at both complementary orders.
 Lean follows the order-four proof of @sec-low. It checks the six ten-element
 sets by counting distinct sums at orders two through four. For the eleven-element
 sets it uses complementation to recover the counts above order five.
-The ordered-group lower bound in @cor-group and the bit complexity estimate in
-@prop-complexity are proved on paper. Lean verifies the range test on triples of
-natural numbers.
+Lean proves the exactness statement in @cor-group. It verifies the range test on
+triples of natural numbers. For inputs of total bit length $n$, it bounds the bit
+length of every product the test forms by $O(n^2)$. An instrumented copy of the
+test returns the same answers and charges $(|a|+1)(|b|+1)$ for a product of
+numbers with $|a|$ and $|b|$ bits, $|a|+|b|+1$ for an addition, subtraction,
+minimum or comparison and $|t|+1$ for $floor(log_2 t)$. Control flow is free.
+The total charge is at most $20(n+1)^4$. A two-stack Turing machine in Mathlib
+pops its input without inspecting it and then answers yes. It solves the promise
+problem in $n+1$ steps. The Turing machine bound and the complexity classes in
+@prop-complexity are proved on paper.
 
 #figure(
   table(
@@ -31,9 +38,13 @@ natural numbers.
     [@prop-low], [`Chain.low_interval`],
     [@sec-low, $h=4$ and $k>=15$], [`Chain.Fourth.band`],
     [@cor-group, existence], [`problem_five`, `ordered_problem_five`],
+    [@cor-group, exactness], [`ordered_spectrum`],
     [Ordered group boundary], [`ordered_problem_five_iff`],
     [Reduction on promised instances], [`Decision.no_promise_reduction`],
     [Correctness of the range test], [`Decision.accepts_iff`],
+    [Bit lengths in the range test], [`Decision.accepts_bits`],
+    [Bit cost of the range test], [`Decision.acceptsCosted_snd_le`],
+    [Promise problem on a Turing machine], [`Decision.promise_linear_time`],
     table.hline(stroke: rules.top),
   ),
   caption: [Entry points after importing `RestrictedSums`.],

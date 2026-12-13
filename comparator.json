@@ -6,6 +6,7 @@
     "RestrictedSums.spectrum",
     "RestrictedSums.problem_five",
     "RestrictedSums.ordered_problem_five_iff",
+    "RestrictedSums.ordered_spectrum",
     "RestrictedSums.Decision.accepts_iff"
   ],
   "definition_names": [],

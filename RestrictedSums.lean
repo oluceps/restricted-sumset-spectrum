@@ -3,3 +3,6 @@ module
 public import RestrictedSums.ProblemFive
 public import RestrictedSums.GroupTransfer
 public import RestrictedSums.Decision
+public import RestrictedSums.DecisionBits
+public import RestrictedSums.DecisionCost
+public import RestrictedSums.DecisionMachine

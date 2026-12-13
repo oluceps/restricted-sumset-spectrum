@@ -13,7 +13,8 @@ project:
     binomial(r, h − j) · (j(m − j) + 1) over 0 ≤ j ≤ min(h, m), counting choices
     of points outside the block and distinct sums inside it. The existence
     result transfers to every abelian group of unbounded exponent, including
-    every nontrivial linearly ordered abelian group. For Nathanson's Problem 5,
+    every nontrivial linearly ordered abelian group, where the integer interval
+    is the exact spectrum. For Nathanson's Problem 5,
     a verified decision procedure accepts every admissible triple of natural
     numbers and rejects every inadmissible one.
   authors: ["Secia Y. Ng"]
@@ -156,10 +157,18 @@ status:
     in abelian groups of unbounded exponent. Additional sizes may occur in
     groups with torsion. For 3 ≤ h ≤ k and a target in the interval, a
     fourth target characterizes existence in linearly ordered abelian
-    groups by nontriviality. The fifth verifies the decision procedure for
-    groups of unbounded exponent on all triples of natural numbers.
-    The ordered-group lower bound, longest-run consequence and bit complexity
-    analysis are proved on paper. Both sorry counts exclude the five
+    groups by nontriviality. A fifth target shows that for 0 ≤ h ≤ k the
+    sizes in every nontrivial linearly ordered abelian group are exactly the
+    integer interval. The sixth verifies the decision procedure for groups of
+    unbounded exponent on all triples of natural numbers. Outside the
+    comparator, the library bounds the bit length of every product the
+    procedure forms. An instrumented copy of the procedure returns the same
+    answers and is charged at most 20(N + 1)^4 bit operations in an explicit
+    schoolbook cost model, for N input bits. A two-stack Turing machine in
+    Mathlib's model pops its input without inspecting it and answers yes,
+    which solves the promise problem in n + 1 steps on inputs of length n. The longest-run consequence, the Turing machine bound
+    for the language that rejects inadmissible inputs and the complexity-class
+    conclusions are proved on paper. Both sorry counts exclude the six
     deliberate theorem placeholders in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -181,6 +190,11 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
     - declaration: "RestrictedSums.ordered_problem_five_iff"
+      file: "RestrictedSums/GroupTransfer.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "RestrictedSums.ordered_spectrum"
       file: "RestrictedSums/GroupTransfer.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -215,7 +229,9 @@ proof_account: >-
   To transfer a witness, choose a group element that the factorial of the
   diameter of the points and their sums does not annihilate. Its integer
   multiples distinguish both the points and their sums. In an ordered group
-  any nonzero element has infinite order. For the upper bound test, put
+  any nonzero element has infinite order. Adding a new largest point to an
+  ordered set creates h sums above every earlier sum, which gives the lower
+  bound h(k − h) + 1 by induction. For the upper bound test, put
   d = min(h, k − h). The inequality binomial(k, d) ≥ 2^d settles small
   targets. Otherwise compare d! times the target with the falling factorial.
 
@@ -254,11 +270,12 @@ review:
   notes: >-
     Pi subagents and Claude Code subagents reviewed the two earlier projects.
     Claude Code subagents reviewed the earlier low-order manuscript. The
-    all-order manuscript awaits independent review. The five target
+    all-order manuscript awaits independent review. The six target
     statements and the definitions they use matched in the local sandboxed
     comparator. Lean, NanoDa and the bundled con-ron accepted the solution
-    export. In a separate local replay, the con-ron binary pinned by Palomar
-    for Lean 4.36.0 also accepted the same export in verified mode. Python
+    export. In a separate local replay of the earlier five-target export, the
+    con-ron binary pinned by Palomar for Lean 4.36.0 also accepted it in
+    verified mode. Python
     scripts independently recomputed the numerical certificates.
 
 alignment:
@@ -286,10 +303,15 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Under the promise of Problem 5, a witness exists exactly when the ordered group is nontrivial."
+    - source: "paper/sections/consequences.typ, Nathanson's Problem 5, exactness in ordered groups (cor-group)"
+      lean: "RestrictedSums.ordered_spectrum"
+      module: "Challenge"
+      status: proved
+      note: "For 0 ≤ h ≤ k the hypothesis is only that the linearly ordered abelian group is nontrivial."
     - source: "paper/sections/consequences.typ, The decision question"
       lean: "RestrictedSums.Decision.accepts_iff"
       module: "Challenge"
       status: proved
-      note: "The Boolean test on natural numbers verifies admissibility and existence. The time bound is outside its statement."
+      note: "The Boolean test on natural numbers verifies admissibility and existence. The time bound is outside its statement. RestrictedSums.Decision.acceptsCosted_snd_le bounds the cost of an instrumented copy in a bit-cost model."
 
 acknowledgements: "Mathlib and the Lean toolchain. M. B. Nathanson posed the problem, and I. Rajagopal asked for the restricted analogue of his results on ordinary sumsets."

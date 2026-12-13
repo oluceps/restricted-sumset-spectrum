@@ -37,6 +37,13 @@ example (group : Type*) [AddCommGroup group] [LinearOrder group] [IsOrderedAddMo
       ((points.powersetCard order).image fun chosen => ∑ value ∈ chosen, value).card = goal := by
   simpa only [groupSums_eq] using ordered_problem_five group order size goal le low high
 
+example (group : Type*) [AddCommGroup group] [LinearOrder group] [IsOrderedAddMonoid group]
+    [Nontrivial group] (order size goal : ℕ) (le : order ≤ size) :
+    (∃ points : Finset group, points.card = size ∧
+      ((points.powersetCard order).image fun chosen => ∑ value ∈ chosen, value).card = goal) ↔
+      order * (size - order) + 1 ≤ goal ∧ goal ≤ size.choose order := by
+  simpa only [groupSums_eq] using ordered_spectrum group order size goal le
+
 #print axioms spectrum
 #print axioms block_spectrum
 #print axioms Chain.Fourth.ten_checked
@@ -47,10 +54,17 @@ example (group : Type*) [AddCommGroup group] [LinearOrder group] [IsOrderedAddMo
 #print axioms problem_five
 #print axioms ordered_problem_five
 #print axioms ordered_problem_five_iff
+#print axioms lower_bound_ordered
+#print axioms ordered_spectrum
 #print axioms Decision.promised
 #print axioms Decision.no_promise_reduction
 #print axioms Decision.belowUpper_iff
 #print axioms Decision.accepts_iff
+#print axioms Decision.accepts_bits
+#print axioms Decision.acceptsCosted_fst
+#print axioms Decision.acceptsCosted_snd_le
+#print axioms Decision.promiseDecider
+#print axioms Decision.promise_linear_time
 
 #guard (List.range 101).all fun size => (List.range (size + 3)).all fun order =>
   let low := order * (size - order) + 1

@@ -475,3 +475,9 @@ The file `data/mixed_grid.txt` gives all 196 pairs \(0\le u,v\le13\). Each eleve
 **Key idea.** Pin Nixpkgs and the devenv modules, read the Lean version from `lean-toolchain` and keep Elan, Lake and Mathlib caches under `.lake`. Both the build environment and comparator select Mathlib downloads from the Lean imports. Typst uses embedded fonts and a hash-checked copy of Arkheion.
 
 **Verification.** On x86-64 Linux, `np5-cache` fetched 1,325 files. A second run in `devenv shell --clean` reused them all. `np5-check` passed 2,855 Lake jobs, 14 axiom reports and the four Python checks with the existing Lean toolchain and build artifacts. Both shell runs produced the same PDF. Its bytes changed from the earlier system-font build, but all 24 pages rendered identically in MuPDF. The separate comparator replay was not repeated.
+
+## 2026-12-13 · Hosted Palomar preflight passed
+
+**Key idea.** The pinned pipeline accepts only 40-character commit IDs. Preserve the SHA-256 repository under `oluceps/restricted-sumset-spectrum-sha256` and publish the SHA-1 conversion under the original name. All 160 tracked files matched in content and mode.
+
+**Verification.** [Run 49128990646](https://github.com/oluceps/restricted-sumset-spectrum/actions/runs/49128990646) checked `903e8691d2be18b9ddd2d88a640cc2e9cf22176a` in full mode. The mechanical report returned `pass` with no errors or warnings. Registry submission and editorial review remain separate steps.

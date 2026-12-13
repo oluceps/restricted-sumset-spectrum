@@ -13,9 +13,10 @@ For a finite set $A$ of integers, count the distinct sums of its $h$-element sub
 For any $0\le h\le k$, the first theorem determines which counts occur for the sets of
 $k=m+r$ integers that contain a specified block of $m$ consecutive integers. The second determines
 which counts occur for arbitrary sets of $k$ integers. The remaining statements give
-existence in abelian groups of unbounded exponent, characterize the ordered groups
-that admit witnesses for Nathanson's Problem 5 and verify a decision procedure
-on triples of natural numbers.
+existence in abelian groups of unbounded exponent, determine the exact spectrum in
+nontrivial linearly ordered abelian groups, characterize the ordered groups that admit
+witnesses for Nathanson's Problem 5 and verify a decision procedure on triples of natural
+numbers.
 The theorem bodies here are deliberate placeholders.
 -/
 
@@ -80,6 +81,15 @@ theorem ordered_problem_five_iff (group : Type*) [AddCommGroup group] [LinearOrd
     (low : order * (size - order) + 1 ≤ goal) (high : goal ≤ size.choose order) :
     (∃ points : Finset group, points.card = size ∧ (groupSums order points).card = goal) ↔
       Nontrivial group := by
+  sorry
+
+/-- In a nontrivial linearly ordered abelian group the sizes are exactly those for integers:
+for $h \le k$, the counts for sets of $k$ elements are the integers from $h(k-h)+1$ through
+$\binom{k}{h}$. -/
+theorem ordered_spectrum (group : Type*) [AddCommGroup group] [LinearOrder group]
+    [IsOrderedAddMonoid group] [Nontrivial group] (order size goal : ℕ) (enough : order ≤ size) :
+    (∃ points : Finset group, points.card = size ∧ (groupSums order points).card = goal) ↔
+      order * (size - order) + 1 ≤ goal ∧ goal ≤ size.choose order := by
   sorry
 
 end

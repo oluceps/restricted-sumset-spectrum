@@ -34,6 +34,15 @@ In these groups, the [decision question in Problem 5](https://arxiv.org/abs/2411
 has a positive answer on every admissible input. If inadmissible inputs are
 rejected, the resulting language is decidable in polynomial time.
 
+Lean proves the exact spectrum in nontrivial linearly ordered abelian groups for
+$0\le h\le k$. It runs an instrumented copy of the decision procedure that
+returns the same answers and charges each arithmetic operation its schoolbook
+bit cost, and bounds the total by $20(N+1)^4$ for $N$ input bits. On promised
+inputs every answer is yes. A Turing machine in Mathlib's model pops its input
+without inspecting it and answers yes in linear time. The polynomial bound on a
+Turing machine for the language that rejects inadmissible inputs is proved on
+paper.
+
 ## Proof strategy
 
 Start with $k$ consecutive integers and shorten the prescribed block one point
@@ -52,7 +61,8 @@ allows several orders to share points while keeping the attainable ranges connec
 - `devenv.nix` and `devenv.lock` define the build environment. See [BUILD.md](BUILD.md) for commands and cache locations.
 - [paper/](paper/) contains the manuscript, its Typst sources and the bibliography.
 - [RestrictedSums/](RestrictedSums/) contains the Lean proofs, exported by [RestrictedSums.lean](RestrictedSums.lean).
-- [ProblemFive.lean](RestrictedSums/ProblemFive.lean), [GroupTransfer.lean](RestrictedSums/GroupTransfer.lean) and [Decision.lean](RestrictedSums/Decision.lean) cover the integer spectra, group transfer and decision procedure.
-- [Challenge.lean](Challenge.lean) states the two integer spectra, group existence, the ordered-group criterion and decision procedure correctness. [Solution.lean](Solution.lean) exports their proofs.
+- [ProblemFive.lean](RestrictedSums/ProblemFive.lean), [GroupTransfer.lean](RestrictedSums/GroupTransfer.lean) and [Decision.lean](RestrictedSums/Decision.lean) cover the integer spectra, group transfer and decision procedure. [OrderedBounds.lean](RestrictedSums/OrderedBounds.lean) proves the lower bound in ordered groups.
+- [DecisionBits.lean](RestrictedSums/DecisionBits.lean), [DecisionCost.lean](RestrictedSums/DecisionCost.lean) and [DecisionMachine.lean](RestrictedSums/DecisionMachine.lean) bound the bit lengths and bit cost of the decision procedure and give a Turing machine for the promise problem.
+- [Challenge.lean](Challenge.lean) states the two integer spectra, group existence, the ordered-group criterion and exact spectrum, and decision procedure correctness. [Solution.lean](Solution.lean) exports their proofs.
 - [data/](data/) and [scripts/](scripts/) contain finite constructions and independent checks.
 - [UNIFIED.md](UNIFIED.md) outlines the proof. [PROGRESS.md](PROGRESS.md) records milestones and their key ideas.
