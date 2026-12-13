@@ -249,21 +249,21 @@ proof_account: >-
 automation:
   methods:
     - method: agent
-      models: ["GPT 6.2 Astra", "GPT 6.2 Sol"]
+      models: ["GPT-6.2 Astra", "GPT-6.2 Sol", "Claude Opus 5.5"]
       framework: "Pi Coding Agent"
       tool_setup: >-
         Assisted with the two earlier projects: problem selection, construction
         and proof development, finite witness search, Lean formalization,
         verification and literature review.
     - method: agent
-      models: ["GPT-6.3 Astra", "Claude Opus 5.5"]
+      models: ["Claude Opus 5.5"]
       framework: "Claude Code"
       tool_setup: >-
         Assisted with the two earlier projects, and merged them: developed the
         common proof for every h, the new proof for h = 3 and the tables for
         k ≤ 12, formalized them, and drafted and reviewed the merged paper.
     - method: agent
-      models: ["GPT-6"]
+      models: ["GPT-6.3 Astra"]
       framework: "Codex"
       tool_setup: >-
         Assisted with the all-order proof, Lean development, numerical checks,
