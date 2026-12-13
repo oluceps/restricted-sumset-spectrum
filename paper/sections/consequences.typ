@@ -25,7 +25,7 @@ $n$ there is $g in G$ with $n g!=0$. Nathanson's transfer theorem
 @nathanson[Theorem 3] places the integer spectrum inside that of any such
 group. We include the finite-set argument to make the group hypotheses explicit.
 
-#corollary(name: [Nathanson's Problem 5, existence])[
+#corollary(name: [Nathanson's Problem 5])[
   In any abelian group of unbounded exponent, every integer in
   $[h(k-h)+1,binom(k,h)]$ occurs as the number of restricted $h$-fold sums of
   a $k$-element set, for $0<=h<=k$. In every nontrivial linearly ordered
@@ -39,9 +39,11 @@ group. We include the finite-set argument to make the group hypotheses explicit.
   Otherwise a positive difference at most $M$ annihilates $g$ and divides $M!$.
   The map preserves sums, hence both required cardinalities.
 
-  A nontrivial linearly ordered abelian group has an element of infinite order.
-  The increasing chain of index tuples in @sec-reduction works in its order,
-  and the upper bound follows by counting subsets.
+  A nontrivial linearly ordered abelian group has an element of infinite order,
+  so the first part applies. Nathanson @nathanson[Theorem 2] proved both bounds
+  in ordered abelian groups: the increasing chain of index tuples in
+  @sec-reduction works in any linear order, and the upper bound follows by
+  counting subsets.
 ]
 
 If the trivial ordered group is allowed, it has no witness under the hypothesis

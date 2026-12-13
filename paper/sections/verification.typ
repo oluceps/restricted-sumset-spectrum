@@ -50,6 +50,9 @@ problem in $n+1$ steps. The Turing machine bound and the complexity classes in
   caption: [Entry points after importing `RestrictedSums`.],
 ) <tab-lean>
 
+The comparator checks the restatements `spectrum` and `block_spectrum` in
+`Solution.lean`. The latter keeps only the count at order $h$.
+
 With the dependencies installed, run these commands from the repository root.
 
 ```sh

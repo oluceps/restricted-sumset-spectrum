@@ -40,9 +40,11 @@ sources:
     id: "https://github.com/oluceps/restricted-sumset-spectrum/releases/download/manuscript-2026-12-09/restricted-sumsets-at-most-four-summands-2026-12-09.pdf"
     location: "Manuscript of 9 December 2026, archived as a release asset of this repository"
     type: paper
-    relationship: background
+    relationship: adapts
     note: >-
-      Introduces the common induction over prescribed intervals. Section 10
+      Proves the prescribed-interval spectrum for h ≤ 4, k − h ≤ 4 and k ≤ 12
+      and introduces the common induction over prescribed intervals. The
+      present result extends it to all orders. Section 10
       of the new manuscript derives the fourth-order case from shared tables.
       The PDF has SHA-256 04469ab891f00f0bf8465e4e4842694faf16c22d19f15c7c1a9f032abf657a16.
     author_endorsement: participated
@@ -51,9 +53,10 @@ sources:
     id: "https://doi.org/10.5281/zenodo.24640093"
     location: "Preprint, version 1.1"
     type: paper
-    relationship: background
+    relationship: adapts
     note: >-
-      Determines the sizes for h = 3 without a prescribed block. The proof for
+      Determines the sizes for h = 3 without a prescribed block. The present
+      result extends it to all orders and prescribed blocks. The proof for
       h = 3 in the present project is different.
     author_endorsement: participated
   - title: "Sizes of four-fold restricted sumsets of integers"
@@ -61,8 +64,10 @@ sources:
     id: "https://doi.org/10.5281/zenodo.24691289"
     location: "Preprint, version 1.1"
     type: paper
-    relationship: background
-    note: "Determines the sizes for h = 4 and every prescribed block."
+    relationship: adapts
+    note: >-
+      Determines the sizes for h = 4 and every prescribed block. The present
+      result extends it to all orders.
     author_endorsement: participated
   - title: "Problems in additive number theory. VI: Sizes of sumsets of finite sets"
     authors: ["Melvyn B. Nathanson"]
@@ -213,6 +218,10 @@ fidelity:
     each natural number t that some set has t sums if and only if t lies between
     the bounds. The formal result full_block_spectrum supplies one witness for
     both h and k − h. The comparator statement projects to the count at h.
+    Problem 5 takes positive integers. Lean uses natural numbers, Admissible
+    forces positivity, and accepts is defined on triples of natural numbers
+    rather than binary strings. groupSums uses classical decidable equality,
+    which does not affect the set.
 
 proof_account: >-
   The upper bound groups h-element subsets by the points they use outside the
@@ -295,7 +304,7 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Solution.lean applies RestrictedSums.full_spectrum."
-    - source: "paper/sections/consequences.typ, Nathanson's Problem 5, existence (cor-group)"
+    - source: "paper/sections/consequences.typ, Nathanson's Problem 5 (cor-group), existence"
       lean: "RestrictedSums.problem_five"
       module: "Challenge"
       status: proved
@@ -305,15 +314,15 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Under the promise of Problem 5, a witness exists exactly when the ordered group is nontrivial."
-    - source: "paper/sections/consequences.typ, Nathanson's Problem 5, exactness in ordered groups (cor-group)"
+    - source: "paper/sections/consequences.typ, Nathanson's Problem 5 (cor-group), exact spectrum in nontrivial linearly ordered abelian groups"
       lean: "RestrictedSums.ordered_spectrum"
       module: "Challenge"
       status: proved
       note: "For 0 ≤ h ≤ k the hypothesis is only that the linearly ordered abelian group is nontrivial."
-    - source: "paper/sections/consequences.typ, The decision question"
+    - source: "paper/sections/consequences.typ, The decision question, range test in the proof of prop-complexity"
       lean: "RestrictedSums.Decision.accepts_iff"
       module: "Challenge"
       status: proved
-      note: "The Boolean test on natural numbers verifies admissibility and existence. The time bound is outside its statement. RestrictedSums.Decision.acceptsCosted_snd_le bounds the cost of an instrumented copy in a bit-cost model."
+      note: "Acceptance on triples of natural numbers is equivalent to admissibility together with existence of a witness. With problem_five, acceptance is equivalent to admissibility. The time bound and the complexity-class conclusions of prop-complexity are outside the statement and proved on paper. RestrictedSums.Decision.acceptsCosted_snd_le bounds the cost of an instrumented copy in a bit-cost model."
 
 acknowledgements: "Mathlib and the Lean toolchain. M. B. Nathanson posed the problem, and I. Rajagopal asked for the restricted analogue of his results on ordinary sumsets."

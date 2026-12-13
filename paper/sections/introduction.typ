@@ -83,6 +83,9 @@ Knowledge Sense @threshold[Theorem 1.1] obtained @thm-spectrum for $h>=2$ and
 $k >= (2h)^80$, with witnesses in an interval of length polynomial in $k$ for
 each fixed $h$. We use their ideas of separation, an interval with one moving
 point and linear relations between sums @threshold[Lemmas 2.3, 4.5 and 4.2].
+For $h=4$ and $k>=9$, the sets $[0,k-2] union \{L\}$ in the sharpness example
+of @wang[Theorem 1.8] realize every size from $4k-15$ to $7k-30$. Bhanja and
+Pandey @bhanja studied a related family of an interval with one additional point.
 Here the aim is to remove the size threshold and prescribe an interval in the set.
 Our earlier work @triple @fourfold @low treats low orders. We retain the induction
 on the length of a prescribed interval from @low and give a self-contained proof.

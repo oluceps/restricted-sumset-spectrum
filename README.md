@@ -4,8 +4,8 @@ Secia Y. Ng · [Paper](paper/main.pdf) · [Typst source](paper/main.typ) · [Lea
 
 ## Problem and results
 
-We resolve Nathanson’s Problem 5 by proving that every admissible restricted sumset
-size is attainable. Our main theorem establishes a stronger result for sets containing
+We resolve Nathanson’s Problem 5 by proving that, in every nontrivial group it
+allows, every admissible restricted sumset size is attainable. Our main theorem establishes a stronger result for sets containing
 a prescribed interval of consecutive integers.
 
 Write $S_h(A)$ for the set of sums of $h$ different elements of $A$.
@@ -30,14 +30,15 @@ distinct five-term sums, and at most five of those integers can be consecutive.
 
 The integer spectrum is exact in every nontrivial linearly ordered abelian group.
 Every size in it also occurs in any abelian group of unbounded exponent.
-In these groups, the [decision question in Problem 5](https://arxiv.org/abs/2411.02365)
+In these groups, the [decision question in Problem 5](https://arxiv.org/abs/2411.02365v5)
 has a positive answer on every admissible input. If inadmissible inputs are
 rejected, the resulting language is decidable in polynomial time.
 
 Lean proves the exact spectrum in nontrivial linearly ordered abelian groups for
-$0\le h\le k$. It runs an instrumented copy of the decision procedure that
-returns the same answers and charges each arithmetic operation its schoolbook
-bit cost, and bounds the total by $20(N+1)^4$ for $N$ input bits. On promised
+$0\le h\le k$. It defines an instrumented copy of the decision procedure that
+charges each arithmetic operation its schoolbook bit cost, proves that the copy
+returns the same answers and bounds its total charge by $20(N+1)^4$ for $N$
+input bits. On promised
 inputs every answer is yes. A Turing machine in Mathlib's model pops its input
 without inspecting it and answers yes in linear time. The polynomial bound on a
 Turing machine for the language that rejects inadmissible inputs is proved on

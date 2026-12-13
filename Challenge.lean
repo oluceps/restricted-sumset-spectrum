@@ -39,7 +39,8 @@ def blockCap (h r m : ℕ) : ℕ :=
   ∑ j ∈ range (min h m + 1), r.choose (h - j) * (j * (m - j) + 1)
 
 /-- Let $k=m+r\ge h$. The counts for sets of
-$k$ integers containing $[a,a+m-1]$ are exactly the integers from $h(k-h)+1$ through the cap.
+$k$ integers containing $[a,a+m-1]$ are exactly the integers from $h(k-h)+1$ through the cap
+$U_h(m,r)$, written `blockCap h r m`.
 Containing the block allows a longer consecutive run, and for $m=0$ the block is empty. -/
 theorem block_spectrum (h m r t : ℕ) (a : ℤ) (hk : h ≤ m + r) :
     (∃ A : Finset ℤ, A.card = m + r ∧ Icc a (a + (m : ℤ) - 1) ⊆ A ∧ (sums h A).card = t) ↔
@@ -106,7 +107,7 @@ def Attainable (group : Type*) [AddCommGroup group] (order size goal : ℕ) : Pr
 
 /-- Test the binomial upper bound for `order ≤ size`. For the smaller
 complementary order `degree`, the binomial coefficient is at least `2 ^ degree`.
-For targets at least `2 ^ degree`, compare with a falling factorial. -/
+When `goal.log2 ≥ degree`, compare with a falling factorial. -/
 def belowUpper (order size goal : ℕ) : Bool :=
   let degree := min order (size - order)
   if goal.log2 < degree then true
