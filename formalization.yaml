@@ -37,12 +37,14 @@ sources:
     author_endorsement: participated
   - title: "Sizes of restricted sumsets with at most four summands"
     authors: ["Secia Y. Ng"]
-    location: "Earlier manuscript of 9 December 2026, local research archive, revision 9b5a548"
+    id: "https://github.com/oluceps/restricted-sumset-spectrum/releases/download/manuscript-2026-12-09/restricted-sumsets-at-most-four-summands-2026-12-09.pdf"
+    location: "Manuscript of 9 December 2026, archived as a release asset of this repository"
     type: paper
     relationship: background
     note: >-
       Introduces the common induction over prescribed intervals. Section 10
       of the new manuscript derives the fourth-order case from shared tables.
+      The PDF has SHA-256 04469ab891f00f0bf8465e4e4842694faf16c22d19f15c7c1a9f032abf657a16.
     author_endorsement: participated
   - title: "The restricted triple sumset spectrum over the integers with a formalized proof"
     authors: ["Secia Y. Ng"]
