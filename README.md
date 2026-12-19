@@ -2,6 +2,8 @@
 
 Secia Y. Ng · [Paper](paper/main.pdf) · [Typst source](paper/main.typ) · [Lean proof](RestrictedSums/ProblemFive.lean)
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-16-000048.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000048)
+
 ## Problem and results
 
 We resolve Nathanson’s Problem 5 by proving that, in every nontrivial group it
@@ -12,7 +14,7 @@ Write $S_h(A)$ for the set of sums of $h$ different elements of $A$.
 For $0\le h\le k$, every integer between the two classical bounds occurs.
 
 $$
-\left\{|S_h(A)|: A\subseteq\mathbb Z,\ |A|=k\right\}
+\left\lbrace |S_h(A)|: A\subseteq\mathbb Z,\ |A|=k\right\rbrace
 =\left[h(k-h)+1,\binom{k}{h}\right]\cap\mathbb Z.
 $$
 
